@@ -1,0 +1,18 @@
+# Frequency modulation logic signal generator
+
+⚠️ Document still being written
+
+# Script capabilities  
+This script can build different kinds of square signals:
+* Simple square wave with a fixed frequency.
+* Frequency modulated (FM) signal using the following modulation schemes:
+  * Sine
+  * Triangle
+  * Sawtooth (planned)
+  * BFSK (Planned)
+
+# Compatible logic analyzer devices
+Signals built with this script can be used to generate logic patterns using [SQ series (ScanaQuad) logic analyzers](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
+
+# 
+
