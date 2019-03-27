@@ -14,5 +14,8 @@ This script can build different kinds of square signals:
 # Compatible logic analyzer devices
 Signals built with this script can be used to generate logic patterns using [SQ series (ScanaQuad) logic analyzers](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
 
-# 
+# Licence
+This document is distributed under the terms of the GNU General Public License GPLv3.
+
+Copyright IKALOGIC SAS 2019
 
