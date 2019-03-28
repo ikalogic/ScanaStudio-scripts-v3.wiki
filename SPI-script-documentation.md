@@ -76,12 +76,36 @@ cspol | CS (chip select) polarity (0 = active low)
 sample_rate | Device sampling rate (can be retrieved using `ScanaStudio.builder_get_sample_rate()`
 clk_frequency  | Frequency of the SPI serial clock line.
 
-For an example usage of the SPI builder object, please take a look at the `on_build_demo_signals()` function in [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js) file.
+## using the SPI signal builder
+Once correctly configured, the SPI builder object offer the following functions:
 
-## Configure the SPI signal builder
+### put_silence(time_s)
+This function can be used to generate samples - with the last known levels - for a given period of time (time_s). If this is the fist function to be called, then default idle states will be used as the "last known levels". In other words, this function can be used to "stretch" the last known logic state on the CS, MISO, MOSI and CLK lines.
 
+This example generate idle state for 1 micro second:
+```js
+spi_builder.put_silence(1e-6);
+```
+### put_start()
+This function generates a transition on CS going from idle to active state.
 
+### put_stop()
+This function generates a transition on CS going from active to idle state.
 
+### put_word(mosi,miso)
+This function simultaneously generates a word on MOSI and MISO lines. The words to be generated are given via the parameters of the function.
+
+## Examples
+
+```js
+spi_builder.put_start();
+spi_builder.put_silence(1e-6); //1 us
+spi_builder.put_word(0xAA,0x55);
+spi_builder.put_silence(1e-6); //1 us
+spi_builder.put_stop();
+```
+
+For full and functional example usage of the SPI builder object, please take a look at the `on_build_demo_signals()` function in [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js) file. This functions uses the SPI signal builder object to generate random SPI transaction.
 
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
