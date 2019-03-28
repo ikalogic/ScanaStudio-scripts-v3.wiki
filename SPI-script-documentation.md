@@ -1,8 +1,4 @@
-
-
 This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
-
-⚠️ Document still being written, thanks for your understanding!
 
 # Script capabilities  
 This script offer the following features:
@@ -58,7 +54,9 @@ var spi_builder = ScanaStudio.load_builder_object("spi.js")
 Before the `spi_builder` object can be used, it must be correctly configured via the `config()` function:
 
 ```js
-spi_builder.config(ch_mosi,ch_miso,ch_clk,ch_cs,bit_order,cpol,cpha,nbits,cspol,sample_rate,clk_frequency)
+spi_builder.config(ch_mosi,ch_miso,ch_clk,ch_cs,
+                   bit_order,cpol,cpha,nbits,cspol,
+                   sample_rate,clk_frequency)
 ```
 Here is a full list of the parameters of this functions and their meaning:
 
