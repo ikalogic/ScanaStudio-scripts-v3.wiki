@@ -1,3 +1,4 @@
+![SPI protocol decoder image](https://snag.gy/Jpq6HF.jpg)
 This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
 
 # Script capabilities  
