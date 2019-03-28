@@ -41,7 +41,7 @@ This trigger alternatives is used, as the name implies, to trigger when any vali
 ## Trigger on word value
 This trigger alternative provides more control over the exact data word to be targeted by the trigger engine. To use this trigger, the exact word value must be given (in any format, whether it's decimal or hexadecimal) and the channel (MOSI or MISO) must be selected. 
 
-Also, it's mandatory to specify the order of the that word in an SPI frame (that is, the order of the word after the active CS edge). The order is 0-based, that is, the first word's order is "0".
+Also, it's mandatory to specify the order of  that word in an SPI frame (that is, the order of the word after the active CS edge). The order is 0-based: the first word's order is "0".
 
 # SPI signal builder
 This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
