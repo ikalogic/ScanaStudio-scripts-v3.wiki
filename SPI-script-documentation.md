@@ -47,6 +47,7 @@ Also, it's mandatory to specify the order of  that word in an SPI frame (that is
 
 # SPI signal builder
 This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
+
 ⚠️ This feature is for advanced users, who are able to write some simple scripts.
 
 ## Importing and configuring the SPI signal builder
