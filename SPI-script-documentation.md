@@ -1,6 +1,8 @@
 ![SPI protocol decoder image](https://snag.gy/v3pUDr.jpg)
 
-This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
+This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software). 
+
+The main features of this script require **absolutely no programming** knowledge to be used. Some advanced features, like the SPI signal builder, requires some basic JavaScript knowledge to be used. The SPI script source code can be found here: [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js). Please don't hesitate to comment and contribute!
 
 # Script capabilities  
 This script offer the following features:
