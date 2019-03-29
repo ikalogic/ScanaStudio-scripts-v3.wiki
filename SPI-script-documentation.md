@@ -45,6 +45,16 @@ This trigger alternative provides more control over the exact data word to be ta
 
 Also, it's mandatory to specify the order of  that word in an SPI frame (that is, the order of the word after the active CS edge). The order is 0-based: the first word's order is "0".
 
+### Example SPI trigger
+As an example, let's imagine we need to trigger on the second SPI MISO word in a frame having the value `0x2A`. The trigger configuration would look like the image below:
+
+![](https://snag.gy/BW9d4Y.jpg)
+
+Testing the trigger on arbitrary SPI signals shows the trigger being correctly detected (notice the trigger marker showing the exact SPI word).
+
+![SPI trigger in ScanaStudio](https://snag.gy/lzRMd3.jpg)
+
+
 # SPI signal builder
 This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
 
