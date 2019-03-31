@@ -29,6 +29,7 @@ The way words are displayed on the screen can be changed by clicking on the "Out
 
 ## Dual/Quad SPI
 This SPI protocol decoder can be used to analyze Dual and Quad IO SPI transactions (Also called multi-IO). This mode can be configured using the "Dual/Quad SPI configuration" tab as shown in the picture below:
+
 ![Dual/Quad SPI configuration](https://snag.gy/97yeQ8.jpg)
 
 Decoded multi-IO words will be displayed on the CS channel as shown in the image below.
