@@ -7,7 +7,7 @@ The main features of this script require **absolutely no programming** knowledge
 # Script capabilities  
 This script offer the following features:
 
-* SPI protocol decoding
+* SPI protocol decoding (Including support for Dual/Quad IO SPI)
 * SPI trigger sequence
 * SPI signal builder
 * Demo signal generator
@@ -26,6 +26,16 @@ To decode SPI signals, start by connecting you your Logic Analyzer device to to 
 Please click on "SPI Mode configuration" and "Advanced options" tab to further customize and adjust the SPI decoder.
 
 The way words are displayed on the screen can be changed by clicking on the "Output format" tab.
+
+## Dual/Quad SPI
+This SPI protocol decoder can be used to analyze Dual and Quad IO SPI transactions (Also called multi-IO). This mode can be configured using the "Dual/Quad SPI configuration" tab as shown in the picture below:
+![Dual/Quad SPI configuration](https://snag.gy/97yeQ8.jpg)
+
+Decoded multi-IO words will be displayed on the CS channel as shown in the image below.
+
+![SPI CS channel with QUAD IO data](https://snag.gy/yda9cp.jpg)
+
+Notice that regular MOSI/MISO words will still be displayed regardless of the multi-IO mode chosen. The reason for this is that most SPI devices uses a mix of regular MOSI/MISO transactions and Multi-IO transactions. It's up to the user (or the high-level script using this one) to make sense of the decoded words. 
 
 # SPI trigger sequence
 
