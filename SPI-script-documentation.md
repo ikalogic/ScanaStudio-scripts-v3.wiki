@@ -69,7 +69,7 @@ Testing the trigger on arbitrary SPI signals shows the trigger being correctly d
 # SPI signal builder
 This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
 
-⚠️ This feature is for advanced users, who are able to write some simple scripts.
+⚠️ This feature is for advanced users, who are able to write (Java) scripts.
 
 ## Importing and configuring the SPI signal builder
 To import the SPI signal builder info your `on_build_signals()` functions, simply write:
