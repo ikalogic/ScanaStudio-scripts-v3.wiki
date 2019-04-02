@@ -131,6 +131,8 @@ spi_builder.put_stop();
 
 For full and functional example usage of the SPI builder object, please take a look at the `on_build_demo_signals()` function in [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js) file. This functions uses the SPI signal builder object to generate random SPI transaction.
 
+Another interesting example is the `SPI Flash memory` script which imports the SPI's builder object to build demo signals: [spi_flash_memory.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi_flash_memory.js)
+
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
 
