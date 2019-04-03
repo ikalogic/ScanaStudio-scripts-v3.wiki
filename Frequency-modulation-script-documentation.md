@@ -1,3 +1,4 @@
+![Sine FM (Frequency modulation) ](https://snag.gy/NLXYDA.jpg)
 This script allows frequency modulated logic signal to be built in [ScanaStudio](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
 
 ⚠️ Document still being written
