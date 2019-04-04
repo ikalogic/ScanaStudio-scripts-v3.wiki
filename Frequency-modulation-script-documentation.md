@@ -1,5 +1,7 @@
 ![Phase shifted SINE modulated frequencies  ](https://snag.gy/zBUFiG.jpg)
 
+⚠️ documentation writing in progress
+
 This script allows frequency modulated logic signal to be built in [ScanaStudio](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
 
 # Script capabilities  
@@ -15,6 +17,7 @@ Signals built with this script can be used to generate logic patterns using [SQ 
 
 # How to use
 
+## 
 
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
