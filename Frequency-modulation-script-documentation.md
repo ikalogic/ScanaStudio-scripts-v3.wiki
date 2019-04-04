@@ -1,8 +1,6 @@
 ![Phase shifted SINE modulated frequencies  ](https://snag.gy/zBUFiG.jpg)
-![Sine FM (Frequency modulation) ](https://snag.gy/NLXYDA.jpg)
-This script allows frequency modulated logic signal to be built in [ScanaStudio](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
 
-⚠️ Document still being written
+This script allows frequency modulated logic signal to be built in [ScanaStudio](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software).
 
 # Script capabilities  
 This script can build different kinds of square signals:
@@ -10,11 +8,13 @@ This script can build different kinds of square signals:
 * Frequency modulated (FM) signal using the following modulation schemes:
   * Sine
   * Triangle
-  * Sawtooth (planned)
-  * BFSK (Planned)
+  * Sawtooth
 
 # Compatible logic analyzer devices
 Signals built with this script can be used to generate logic patterns using [SQ series (ScanaQuad) logic analyzers](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
+
+# How to use
+
 
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
