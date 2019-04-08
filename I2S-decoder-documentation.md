@@ -8,7 +8,7 @@ This script provides I2S protocol support for [ScanaStudio logic analyzer softwa
 This script offer the following features:
 
 * I2S protocol decoding 
-* I2S signal builder
+* I2S signal builder (requires JavaScript code writing)
 * Demo signal generator
 
 # Compatible logic analyzer devices
