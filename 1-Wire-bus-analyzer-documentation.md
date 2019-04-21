@@ -48,6 +48,7 @@ speed | 0 for standard speed, 1 for overdrive speed.
 ## using the 1-wire signal builder
 Once correctly configured, the builder object can be used by calling those functions:
 
+* put_silence(s): builds a silence (idle) period. The number of samples in that idle period is defined by the parameter "s".
 * put_reset(): builds a reset pulse
 * builder.put_presence(p): builds a presence pulse (with p = the presence value, 0 or 1)
 * put_byte(data): builds a 1-wire byte defined by parameter "data".
@@ -60,6 +61,7 @@ The example below shows how to generate a 1-Wire transaction :
   var speec = 0;
   var sampling_rate = ScanaStudio.builder_get_sample_rate();
   onewire_builder.config(ch,speed); 
+  onewire_builder.put_silence(10e-6 * sampling_rate); //10 us silence
   onewire_builder.put_reset();
   onewire_builder.put_presence(0);
   onewire_builder.put_byte(0x55);
