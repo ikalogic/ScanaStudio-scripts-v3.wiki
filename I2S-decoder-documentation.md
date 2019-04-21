@@ -28,7 +28,7 @@ This I2S script provides signal builder capability, that is, it can be used by a
 ⚠️ This feature is for advanced users, who are able to write (Java) scripts.
 
 ## Importing and configuring the I2S signal builder
-To import the SPI signal builder into your `on_build_signals()` functions, simply write:
+To import the I2S signal builder into your `on_build_signals()` functions, simply write:
 
 ```js
 var i2s_builder = ScanaStudio.load_builder_object("i2s.js") //i2s_builder can be any other name
