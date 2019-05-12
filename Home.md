@@ -4,9 +4,9 @@ Many features can be added to [ScanaStudio logic analyzer](https://www.ikalogic.
 * Trigger sequence generators
 * Signal builders (for Logic analyzers that can generator logic patterns).
 
-This page is a general help page for all scripts that do not have a dedicated help page.
+This page is a general help page for all scripts that do not have a dedicated help page, for that reason, some sections of this document may not applies to every script.
 
-> Those scripts are open source and highly documented. This wiki is mainly meant for the persons using the script (not the programmers writing new scripts or modifying existing ones). If you're interested about the script API, you can find more information [here](http://cdn.ikalogic.com/docs/man/ScanaStudio-scripting-manual.pdf).
+> ScanaStudio scripts are open source and highly documented. This wiki is mainly meant for the persons using the script (not the programmers writing new scripts or modifying existing ones). If you're interested about the script API, you can find more information [here](http://cdn.ikalogic.com/docs/man/ScanaStudio-scripting-manual.pdf).
 
 
 
