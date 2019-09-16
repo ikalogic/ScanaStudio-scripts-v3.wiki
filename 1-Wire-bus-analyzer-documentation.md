@@ -6,6 +6,7 @@ This script provides 1-Wire protocol support for [ScanaStudio logic analyzer sof
 This script offer the following features:
 
 * 1-Wire protocol decoding 
+* Trigger on 1-Wire start, with or without slave presence, or on a specific byte
 * 1-Wire signal builder (requires JavaScript code writing)
 * Demo signal generator
 
@@ -16,7 +17,7 @@ This script offer the following features:
 * [ScanaPLUS (V1 and V2) logic analyzers](https://www.ikalogic.com/pages/discontinued-products).
 
 # 1-Wire protocol decoding
-To decode 1-Wire signals, start by connecting you your Logic Analyzer device to to your 1-wire bus, then configure the 1-Wire decoder accordingly.
+To decode 1-Wire signals, start by connecting your Logic Analyzer device to to your 1-wire bus, then configure the 1-Wire decoder accordingly.
 
 It's important to select the correct 1-Wire speed (Standard or overdrive).
 
@@ -36,7 +37,7 @@ var onewire_builder = ScanaStudio.load_builder_object("1-wire.js");
 Before the `onewire_builder` object can be used, it must be correctly configured via the `config()` function:
 
 ```js
-onewire_builder.config(ch,speed);
+onewire_builder.config(ch,speed,sampling_rate);
 ```
 Here is a full list of the parameters of this functions and their meaning:
 
@@ -44,11 +45,12 @@ Parameter | Description
 ----|--------
 ch | Target channel for the 1-Wire signals to be built (0-based)
 speed | 0 for standard speed, 1 for overdrive speed.
+sampling_rate | fill this parameter with the sampling rate of the generation by using ScanaStudio.builder_get_sample_rate()
 
 ## using the 1-wire signal builder
 Once correctly configured, the builder object can be used by calling those functions:
 
-* put_silence(s): builds a silence (idle) period. The number of samples in that idle period is defined by the parameter "s".
+* put_silence(s): builds a silence (idle) period. The number of samples in that idle period is defined by the parameter "s" and by the sampling_rate parameter: nb_sample = s*sampling_rate 
 * put_reset(): builds a reset pulse
 * builder.put_presence(p): builds a presence pulse (with p = the presence value, 0 or 1)
 * put_byte(data): builds a 1-wire byte defined by parameter "data".
@@ -60,8 +62,8 @@ The example below shows how to generate a 1-Wire transaction :
   var ch = 0;
   var speec = 0;
   var sampling_rate = ScanaStudio.builder_get_sample_rate();
-  onewire_builder.config(ch,speed); 
-  onewire_builder.put_silence(10e-6 * sampling_rate); //10 us silence
+  onewire_builder.config(ch,speed,sampling_rate ); 
+  onewire_builder.put_silence(10e-6); //10 us silence
   onewire_builder.put_reset();
   onewire_builder.put_presence(0);
   onewire_builder.put_byte(0x55);
