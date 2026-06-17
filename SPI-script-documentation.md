@@ -1,11 +1,11 @@
 ![SPI protocol decoder image](https://snag.gy/v3pUDr.jpg)
 
-This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software). 
+This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/scanastudio/). 
 
 The main features of this script require **absolutely no programming** knowledge to be used. Some advanced features, like the SPI signal builder, requires some basic JavaScript knowledge to be used. The SPI script source code can be found here: [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js). Please don't hesitate to comment and contribute!
 
 # Script capabilities  
-This script offer the following features:
+This script offers the following features:
 
 * SPI protocol decoding (Including support for Dual/Quad IO SPI)
 * SPI trigger sequence
@@ -14,12 +14,16 @@ This script offer the following features:
 
 # Compatible logic analyzer devices
 
-* [SP209 series logic analyzers](https://www.ikalogic.com/pages/logic-analyzer-sp-series-sp209).
-* [SQ series (ScanaQuad) logic analyzers & pattern generators](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
-* [ScanaPLUS (V1 and V2) logic analyzers](https://www.ikalogic.com/pages/discontinued-products).
+This script works with all current Ikalogic logic analyzers:
+
+* [SP259 / SP259i](https://www.ikalogic.com/logic-analyzers/sp259/intro/) — 9-channel logic analyzer, 250 MHz sampling.
+* [SP1000G series](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/) — up to 54 channels, 1 GSPS, with pattern generation.
+* [SE254](https://www.ikalogic.com/logic-analyzers/se254/intro/) — 4-channel logic analyzer, 250 MHz sampling.
+
+It also remains compatible with the discontinued [SP209](https://www.ikalogic.com/eol/sp209/) and [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) devices.
 
 # SPI protocol decoding
-To decode SPI signals, start by connecting you your Logic Analyzer device to to your SPI system, then configure the SPI decoder accordingly, ensuring that the channels selection matches the actual connection of the Logic Analyzer to the SPI lines.
+To decode SPI signals, start by connecting your logic analyzer device to your SPI system, then configure the SPI decoder accordingly, ensuring that the channel selection matches the actual connection of the logic analyzer to the SPI lines.
 
 ![](https://snag.gy/aW1mzd.jpg)
 
@@ -69,10 +73,10 @@ Testing the trigger on arbitrary SPI signals shows the trigger being correctly d
 # SPI signal builder
 This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
 
-⚠️ This feature is for advanced users, who are able to write (Java) scripts.
+⚠️ This feature is for advanced users, who are able to write JavaScript scripts.
 
 ## Importing and configuring the SPI signal builder
-To import the SPI signal builder info your `on_build_signals()` functions, simply write:
+To import the SPI signal builder into your `on_build_signals()` functions, simply write:
 
 ```js
 var spi_builder = ScanaStudio.load_builder_object("spi.js")
@@ -92,7 +96,7 @@ ch_mosi | Index of the MOSI channel (0-based)
 ch_miso | Index of the MISO channel (0-based)
 ch_clk | Index of the Serial CLK channel (0-based)
 ch_cs | Index of the CS (Chip select) channel (0-based)
-bit_order | 0 = MSB first, 0 = LSB first
+bit_order | 0 = MSB first, 1 = LSB first
 cpol | Clock polarity (0 = clock LOW when inactive)
 cpha | Clock phase (0 = Data samples on leading edge)
 nbits | Number of bits per word
@@ -136,5 +140,5 @@ Another interesting example is the `SPI Flash memory` script which imports the S
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
 
-Copyright IKALOGIC SAS 2019
+Copyright IKALOGIC SAS 2019-2026
 

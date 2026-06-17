@@ -8,7 +8,11 @@ This signal builder script allows the user to build logic signals directly from 
 
 # Compatible logic analyzer devices
 
-* [SQ series (ScanaQuad) logic analyzers & pattern generators](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
+Because the imported signals are meant to be generated, this script requires a device with pattern generation capability:
+
+* [SP1000G series](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/) — logic analyzer & pattern generator, up to 54 channels, 1 GSPS.
+
+It also remains compatible with the discontinued [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) pattern generators.
 
 # Building (importing) signals from a CSV file
 To import signal from a CSV file, simply go to the "Signal Builder" menu, and click "add builder". From the list of builder scripts, choose "CSV importer", then select the CSV file to be imported.
@@ -45,4 +49,4 @@ This script can adapt to several CSV format:
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
 
-Copyright IKALOGIC SAS 2019
+Copyright IKALOGIC SAS 2019-2026

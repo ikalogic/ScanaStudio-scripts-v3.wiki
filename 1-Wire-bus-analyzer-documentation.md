@@ -1,9 +1,9 @@
 ![1-Wire protocol documentation](https://snag.gy/xTObzu.jpg)
 
-This script provides 1-Wire protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software). 
+This script provides 1-Wire protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/scanastudio/). 
 
 # Script capabilities  
-This script offer the following features:
+This script offers the following features:
 
 * 1-Wire protocol decoding 
 * Trigger on 1-Wire start, with or without slave presence, or on a specific byte
@@ -12,21 +12,25 @@ This script offer the following features:
 
 # Compatible logic analyzer devices
 
-* [SP209 series logic analyzers](https://www.ikalogic.com/pages/logic-analyzer-sp-series-sp209).
-* [SQ series (ScanaQuad) logic analyzers & pattern generators](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
-* [ScanaPLUS (V1 and V2) logic analyzers](https://www.ikalogic.com/pages/discontinued-products).
+This script works with all current Ikalogic logic analyzers:
+
+* [SP259 / SP259i](https://www.ikalogic.com/logic-analyzers/sp259/intro/) — 9-channel logic analyzer, 250 MHz sampling.
+* [SP1000G series](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/) — up to 54 channels, 1 GSPS, with pattern generation.
+* [SE254](https://www.ikalogic.com/logic-analyzers/se254/intro/) — 4-channel logic analyzer, 250 MHz sampling.
+
+It also remains compatible with the discontinued [SP209](https://www.ikalogic.com/eol/sp209/) and [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) devices.
 
 # 1-Wire protocol decoding
-To decode 1-Wire signals, start by connecting your Logic Analyzer device to to your 1-wire bus, then configure the 1-Wire decoder accordingly.
+To decode 1-Wire signals, start by connecting your logic analyzer device to your 1-Wire bus, then configure the 1-Wire decoder accordingly.
 
 It's important to select the correct 1-Wire speed (Standard or overdrive).
 
 # 1-Wire signal builder
 This 1-Wire script provides signal builder capability, that is, it can be used by another script to easily build 1-Wire transactions. 
 
-⚠️ This feature is for advanced users, who are able to write (Java) scripts.
+⚠️ This feature is for advanced users, who are able to write JavaScript scripts.
 
-Please note that to generate signals, you need a device that is capable of generating signals, like [SQ series](https://www.ikalogic.com/pages/logic-analyzer-and-pattern-generator-sq-series).
+Please note that to generate signals, you need a device that is capable of generating signals, like the [SP1000G series](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/) (or the discontinued [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) devices).
 
 ## Importing and configuring the 1-Wire signal builder
 To import the 1-Wire signal builder into your `on_build_signals()` functions, simply write:
@@ -60,7 +64,7 @@ The example below shows how to generate a 1-Wire transaction :
 ```js
   var onewire_builder = ScanaStudio.load_builder_object("1-wire.js");
   var ch = 0;
-  var speec = 0;
+  var speed = 0;
   var sampling_rate = ScanaStudio.builder_get_sample_rate();
   onewire_builder.config(ch,speed,sampling_rate ); 
   onewire_builder.put_silence(10e-6); //10 us silence
@@ -72,5 +76,5 @@ The example below shows how to generate a 1-Wire transaction :
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
 
-Copyright IKALOGIC SAS 2019
+Copyright IKALOGIC SAS 2019-2026
 
