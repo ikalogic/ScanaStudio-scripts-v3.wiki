@@ -1,5 +1,5 @@
 # ScanaStudio scripts user's guide
-Many features can be added to [ScanaStudio logic analyzer](https://www.ikalogic.com/pages/scanastudio-logic-analyzer-software) software via scripts. Think of those scripts as plugins to add features like :
+Many features can be added to [ScanaStudio logic analyzer](https://www.ikalogic.com/logic-analyzers/) software via scripts. Think of those scripts as plugins to add features like :
 * Protocol analyzers (decoders)
 * Trigger sequence generators
 * Signal builders (for Logic analyzers that can generator logic patterns).
