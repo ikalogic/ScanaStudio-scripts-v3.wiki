@@ -1,15 +1,16 @@
-![SPI protocol decoder image](https://snag.gy/v3pUDr.jpg)
+![SPI frame decoded on MOSI and MISO](images/spi/01-waveform.png)
 
 This script provides SPI protocol support for [ScanaStudio logic analyzer software](https://www.ikalogic.com/scanastudio/). 
 
-The main features of this script require **absolutely no programming** knowledge to be used. Some advanced features, like the SPI signal builder, requires some basic JavaScript knowledge to be used. The SPI script source code can be found here: [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js). Please don't hesitate to comment and contribute!
+The main features of this script require **absolutely no programming** knowledge to be used. Some advanced features, like the SPI signal builder, require some basic JavaScript knowledge. The SPI script source code can be found here: [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js). Please don't hesitate to comment and contribute!
 
 # Script capabilities  
 This script offers the following features:
 
-* SPI protocol decoding (Including support for Dual/Quad IO SPI)
+* SPI protocol decoding, including Dual IO and Quad IO (multi-IO) SPI
+* Decoding without a Chip Select line (timeout based)
 * SPI trigger sequence
-* SPI signal builder
+* SPI signal builder (for other scripts)
 * Demo signal generator
 
 # Compatible logic analyzer devices
@@ -23,122 +24,150 @@ This script works with all current Ikalogic logic analyzers:
 It also remains compatible with the discontinued [SP209](https://www.ikalogic.com/eol/sp209/) and [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) devices.
 
 # SPI protocol decoding
-To decode SPI signals, start by connecting your logic analyzer device to your SPI system, then configure the SPI decoder accordingly, ensuring that the channel selection matches the actual connection of the logic analyzer to the SPI lines.
+To decode SPI signals, connect your logic analyzer to the SPI bus, then add the SPI decoder from the protocols panel (`Add new… > SPI`). Make sure the channel selection matches the actual connection. When the decoder is added, ScanaStudio offers to rename the channels to MOSI, MISO, SCLK and CS.
 
-![](https://snag.gy/aW1mzd.jpg)
+![SPI configuration](images/spi/03-config.png)
 
-Please click on "SPI Mode configuration" and "Advanced options" tab to further customize and adjust the SPI decoder.
+| Option | Description |
+| --- | --- |
+| MOSI (Master Out) Line | Channel connected to MOSI |
+| MISO (Slave Out) Line | Channel connected to MISO |
+| CLOCK Line | Channel connected to the serial clock (SCLK) |
+| Chip Select (Slave select) | Channel connected to CS |
+| Bit Order | Most significant bit first (MSB) or least significant bit first (LSB) |
 
-The way words are displayed on the screen can be changed by clicking on the "Output format" tab.
+The other settings are grouped in sections that can be expanded:
 
-## Dual/Quad SPI
-This SPI protocol decoder can be used to analyze Dual and Quad IO SPI transactions (Also called multi-IO). This mode can be configured using the "Dual/Quad SPI configuration" tab as shown in the picture below:
+![SPI mode and output format](images/spi/04-config-mode-format-advanced.png)
 
-![Dual/Quad SPI configuration](https://snag.gy/97yeQ8.jpg)
+| Section | Option | Description |
+| --- | --- | --- |
+| SPI Mode configuration | Clock polarity | CPOL = 0 (clock low when inactive) or CPOL = 1 (clock high when inactive) |
+| | Clock phase | CPHA = 0 (data sampled on the leading clock edge) or CPHA = 1 (data sampled on the trailing edge) |
+| Output format | HEX, ASCII, Unsigned decimal, Binary | Formats shown for each word. Several formats can be selected at once (HEX is selected by default). |
+| Advanced options | Bits per word | 2 to 64 bits, 8 by default |
+| | Chip Select | CS polarity: active low (default) or active high |
+| | MOSI/MISO options | Decode both lines, or ignore the MOSI or the MISO line |
+| Ignore Chip Select / Slave select | Ignore CS and rely on timeout below | Use this when the CS line is not available: a new frame starts when the clock stays idle longer than the timeout |
+| | Max idle clock time (timeout) | Clock idle time that ends a frame (5 µs by default) |
 
-Decoded multi-IO words will be displayed on the CS channel as shown in the image below.
+Each decoded word is shown on the MOSI and MISO channels, in the formats chosen above:
 
-![SPI CS channel with QUAD IO data](https://snag.gy/yda9cp.jpg)
+![SPI words in HEX and ASCII](images/spi/02-roi-words-ascii.png)
 
-Notice that regular MOSI/MISO words will still be displayed regardless of the multi-IO mode chosen. The reason for this is that most SPI devices uses a mix of regular MOSI/MISO transactions and Multi-IO transactions. It's up to the user (or the high-level script using this one) to make sense of the decoded words. 
+If the capture starts in the middle of a frame, the decoder shows `Warning: CS leading edge is missing!` on the CS channel.
+
+## Dual/Quad IO SPI
+This decoder can also analyze Dual IO and Quad IO SPI transactions (also called multi-IO), as used by many serial flash memories. These modes are set in the "Dual/Quad IO" section:
+
+![Dual/Quad IO configuration](images/spi/05-config-dual-quad-io.png)
+
+* In Dual IO, IO0 is the MOSI line and IO1 is the MISO line. Decoded Dual IO words are displayed on the **CLOCK** channel.
+* In Quad IO, IO2 and IO3 must be assigned to two more channels. Decoded Quad IO words are displayed on the **CS** channel.
+
+Regular MOSI/MISO words are still displayed on the MOSI and MISO channels, whatever the multi-IO mode. The reason for this is that most SPI devices use a mix of regular MOSI/MISO transactions and multi-IO transactions. If you need to fully analyze the transactions of an SPI flash memory, have a look at the [SPI Flash memory analyzer](https://github.com/ikalogic/ScanaStudio-scripts-v3/wiki/SPI-Flash-memory-instructions-analyzer).
+
+> Quad IO needs IO2 and IO3 channels, so it is only offered on devices with more than 4 channels. On 4-channel devices, this section is called "Dual IO".
 
 # SPI trigger sequence
+To use the SPI trigger, first add an SPI decoder to the workspace. The SPI trigger relies on the configuration of the SPI decoder (channels, CPOL, CPHA, bit order, bits per word and CS polarity), so we recommend checking that test signals are correctly decoded before configuring the trigger.
 
-To use the SPI trigger, one must first add and configure an SPI decoder to the ScanaStudio workspace. Since the SPI trigger relies on the configuration of the SPI decoder, we recommend that the user checks that valid SPI frames are decoded before attempting to configure the SPI trigger.
+Then go to `Trigger > Edit trigger…` and select the SPI decoder in the list:
 
-Once the SPI decoder is added to the workspace and correctly configured, you can add SPI trigger by going to `Trigger > Edit trigger > SPI`. The SPI trigger should look like the image below:
- 
-![](https://snag.gy/pEJc3L.jpg)
+![SPI trigger](images/spi/06-trigger-any-word.png)
 
-Simply click on one of the tabs to choose a trigger alternative (and configure it if needed), then click on "OK" to save your choices.
+Choose one of the trigger alternatives in "Select trigger alternative", then click "OK".
+
+> The SPI trigger supports standard MOSI/MISO signals only (Dual and Quad IO modes are not supported), and it needs the CS line: it cannot be used with "Ignore CS".
 
 ## Trigger on any word
-This trigger alternatives is used, as the name implies, to trigger when any valid SPI word is detected. That implies that correct CS (Chip Select) signals are detected, and at least one word of data was clocked. The number of clock cycles to consider a valid word depends on the decoder configuration (more precisely, the "bits per word" field).
+This alternative triggers when any valid SPI word is detected, regardless of its value. In other words, a CS active edge must be detected, followed by at least one complete data word.
 
 ## Trigger on word value
-This trigger alternative provides more control over the exact data word to be targeted by the trigger engine. To use this trigger, the exact word value must be given (in any format, whether it's decimal or hexadecimal) and the channel (MOSI or MISO) must be selected. 
+This alternative triggers on a specific data word:
 
-Also, it's mandatory to specify the order of  that word in an SPI frame (that is, the order of the word after the active CS edge). The order is 0-based: the first word's order is "0".
+| Field | Description |
+| --- | --- |
+| Channel | MOSI or MISO |
+| Trigger word value | The word to trigger on, as a decimal value (`65`), a hex value (`0x41`) or an ASCII character (`'A'`) |
+| Word position in the frame | Position of the word after the CS active edge. The first word is at position 0, and the position can be up to 32. |
 
-### Example SPI trigger
-As an example, let's imagine we need to trigger on the second SPI MISO word in a frame having the value `0x2A`. The trigger configuration would look like the image below:
+The exact position of the word in the frame must be known. As an example, the configuration below triggers on the second MISO word of a frame (position 1) when its value is `0x33`:
 
-![](https://snag.gy/BW9d4Y.jpg)
-
-Testing the trigger on arbitrary SPI signals shows the trigger being correctly detected (notice the trigger marker showing the exact SPI word).
-
-![SPI trigger in ScanaStudio](https://snag.gy/lzRMd3.jpg)
-
+![SPI trigger on a word value](images/spi/07-trigger-word-value.png)
 
 # SPI signal builder
-This SPI script provides signal builder support, that is, it can be used from another script to easily build SPI frames. 
+This SPI script provides a signal builder object, that is, it can be used from another script to easily build SPI frames. The signals can then be generated by a device with pattern generation capability, like the [SP1000G series](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/).
 
 ⚠️ This feature is for advanced users, who are able to write JavaScript scripts.
 
 ## Importing and configuring the SPI signal builder
-To import the SPI signal builder into your `on_build_signals()` functions, simply write:
+To import the SPI signal builder into your script (e.g. in your `on_build_signals()` function), simply write:
 
 ```js
-var spi_builder = ScanaStudio.load_builder_object("spi.js")
+var spi_builder = ScanaStudio.load_builder_object("spi.js");
 ```
-Before the `spi_builder` object can be used, it must be correctly configured via the `config()` function:
+Before the `spi_builder` object can be used, it must be configured via the `config()` function:
 
 ```js
-spi_builder.config(ch_mosi,ch_miso,ch_clk,ch_cs,
-                   bit_order,cpol,cpha,nbits,cspol,
-                   sample_rate,clk_frequency)
+spi_builder.config(ch_mosi, ch_miso, ch_clk, ch_cs,
+                   bit_order, cpol, cpha, nbits, cspol,
+                   sample_rate, clk_frequency);
 ```
-Here is a full list of the parameters of this functions and their meaning:
+Here is a full list of the parameters of this function and their meaning:
 
 Parameter | Description
 ----|--------
 ch_mosi | Index of the MOSI channel (0-based)
 ch_miso | Index of the MISO channel (0-based)
-ch_clk | Index of the Serial CLK channel (0-based)
-ch_cs | Index of the CS (Chip select) channel (0-based)
+ch_clk | Index of the serial clock channel (0-based)
+ch_cs | Index of the CS (Chip Select) channel (0-based)
 bit_order | 0 = MSB first, 1 = LSB first
-cpol | Clock polarity (0 = clock LOW when inactive)
-cpha | Clock phase (0 = Data samples on leading edge)
-nbits | Number of bits per word
+cpol | Clock polarity (0 = clock low when inactive)
+cpha | Clock phase (0 = data sampled on the leading edge)
+nbits | Number of bits per word **minus 2** (this is the index of the "Bits per word" list of the decoder, which starts at 2 bits). For 8-bit words, use `6`.
 cspol | CS (chip select) polarity (0 = active low)
-sample_rate | Device sampling rate (can be retrieved using `ScanaStudio.builder_get_sample_rate()`
-clk_frequency  | Frequency of the SPI serial clock line.
+sample_rate | Device sampling rate (can be retrieved using `ScanaStudio.builder_get_sample_rate()`)
+clk_frequency | Clock toggling rate: the generated SCLK frequency is `clk_frequency / 2`
 
-## using the SPI signal builder
-Once correctly configured, the SPI builder object offer the following functions:
-
-### put_silence(time_s)
-This function can be used to generate samples - with the last known levels - for a given period of time (time_s). If this is the fist function to be called, then default idle states will be used as the "last known levels". In other words, this function can be used to "stretch" the last known logic state on the CS, MISO, MOSI and CLK lines.
-
-This example generate idle state for 1 micro second:
-```js
-spi_builder.put_silence(1e-6);
-```
-### put_start()
-This function generates a transition on CS going from idle to active state.
-
-### put_stop()
-This function generates a transition on CS going from active to idle state.
-
-### put_word(mosi,miso)
-This function simultaneously generates a word on MOSI and MISO lines. The words to be generated are given via the parameters of the function.
-
-## Examples
+To build Dual IO or Quad IO words, also call `config_multi_io()` after `config()`:
 
 ```js
-spi_builder.put_start();
-spi_builder.put_silence(1e-6); //1 us
-spi_builder.put_word(0xAA,0x55);
-spi_builder.put_silence(1e-6); //1 us
-spi_builder.put_stop();
+spi_builder.config_multi_io(ch_io0, ch_io1, ch_io2, ch_io3, quad_io); // quad_io: true or false
 ```
 
-For full and functional example usage of the SPI builder object, please take a look at the `on_build_demo_signals()` function in [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js) file. This functions uses the SPI signal builder object to generate random SPI transaction.
+## Using the SPI signal builder
+Once configured, the SPI builder object offers the following functions:
 
-Another interesting example is the `SPI Flash memory` script which imports the SPI's builder object to build demo signals: [spi_flash_memory.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi_flash_memory.js)
+Function | Description
+----|--------
+`put_silence(time_s)` | Keeps all lines at their last level for `time_s` seconds (1 sample if `time_s` is 0). If it is the first function called, the idle levels are used.
+`put_start()` | CS goes from the idle to the active state
+`put_stop()` | CS goes from the active to the idle state
+`put_word(mosi, miso)` | Generates one word on MOSI and one word on MISO at the same time
+`put_word_dual(w)` | Generates one Dual IO word (requires `config_multi_io()`)
+`put_word_quad(w)` | Generates one Quad IO word (requires `config_multi_io()` with `quad_io` set to true)
+
+## Example
+```js
+function on_build_signals()
+{
+  var spi_builder = ScanaStudio.load_builder_object("spi.js");
+  // MOSI = CH1, MISO = CH2, SCLK = CH3, CS = CH4, MSB first, mode 0, 8 bits, CS active low
+  spi_builder.config(0, 1, 2, 3, 0, 0, 0, 6, 0, ScanaStudio.builder_get_sample_rate(), 2e6);
+  spi_builder.put_silence(10e-6);
+  spi_builder.put_start();
+  spi_builder.put_silence(1e-6); // 1 us
+  spi_builder.put_word(0xAA, 0x55);
+  spi_builder.put_silence(1e-6);
+  spi_builder.put_stop();
+  spi_builder.put_silence(10e-6);
+}
+```
+
+For a full working example of the SPI builder object, see the `on_build_demo_signals()` function in [spi.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi.js). Another example is the [SPI Flash memory](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi_flash_memory.js) script, which uses the SPI builder object to build its demo signals.
 
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
 
 Copyright IKALOGIC SAS 2019-2026
-

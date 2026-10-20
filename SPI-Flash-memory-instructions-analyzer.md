@@ -1,13 +1,15 @@
-![SPI Flash memory transaction Dual IO](https://snag.gy/bFJjYX.jpg)
+![SPI flash Fast Read Dual Output transaction](images/spi-flash/01-roi-dual-output-read.png)
 
-This script provides analysis for the SPI flash memory devices instructions. It will interpret SPI signals and display instructions significations and per the standard SPI Flash interface specifications.
+This script analyzes the instructions of SPI flash memory devices. It interprets SPI signals and displays the meaning of each instruction, its parameters (address, dummy bytes, status register values…) and its data, as defined by the standard SPI flash interface.
 
-This scripts supports standard SPI transactions, as well and DUAL and QUAD IO SPI.
+This script supports standard SPI transactions, as well as Dual IO and Quad IO SPI. The script source code can be found here: [spi_flash_memory.js](https://github.com/ikalogic/ScanaStudio-scripts-v3/blob/master/spi_flash_memory.js).
 
 # Script capabilities  
 This script offers the following features:
 
-* SPI flash interface decoding (Including support for Dual/Quad IO SPI)
+* SPI flash instruction decoding, for NOR flash and Micron MT29F (60 series) SPI NAND flash
+* Standard, Dual IO and Quad IO SPI
+* Packet View output
 * Demo signal generator
 
 # Compatible logic analyzer devices
@@ -20,23 +22,47 @@ This script works with all current Ikalogic logic analyzers:
 
 It also remains compatible with the discontinued [SP209](https://www.ikalogic.com/eol/sp209/) and [ScanaQuad / SQ](https://www.ikalogic.com/eol/sq/) devices.
 
-Note that Quad IO SPI requires at least 6 channels, so it is not available on the 4-channel SE254.
+Quad IO SPI needs two more channels (IO2 and IO3), so it is not available on 4-channel devices like the SE254.
 
 # Protocol decoding
-To decode Flash SPI signals, start by connecting your logic analyzer device to your SPI lines, then configure the decoder accordingly, ensuring that the channel selection matches the actual connection of the logic analyzer to the SPI lines.
+To decode SPI flash signals, connect your logic analyzer to the SPI lines of the flash memory, then add the decoder from the protocols panel (`Add new… > SPI Flash memory`). Make sure the channel selection matches the actual connection.
 
-![SPI Flash memory decoder configuration](https://snag.gy/HzVwiE.jpg)
+![SPI Flash memory configuration](images/spi-flash/02-config.png)
 
-By default, this script will analyze default SPI (MOSI/MISO based) and Dual IO SPI which uses both MOSI and MISO lines to double the bit rate. To add support for Quad IO operation (that uses two additional data lines, bringing the total number of data lines to 4) you must tick the box "Enable Quad IO SPI" in the "Quad IO" tab as shown in the image above. 
+| Option | Description |
+| --- | --- |
+| MOSI, MISO, CLOCK, Chip Select | Channels connected to the SPI lines of the flash memory |
+| Flash Type | `NOR` (default), or `NAND (Micron MT29F 60 series)` |
+| Quad IO > Enable Quad IO SPI | Enables Quad IO decoding. IO0 is the MOSI line and IO1 the MISO line; IO2 and IO3 must be assigned to two more channels. Only shown on devices with more than 4 channels. |
+| Display format options | Format of the instruction, address and data fields: HEX (default), unsigned decimal, binary or ASCII. "Number data bytes" adds the index of each data byte. |
 
-ℹ️ Note that the Quad IO SPI option will only appear on workspaces attached to devices that have enough channels (at least 6), like the [SP259](https://www.ikalogic.com/logic-analyzers/sp259/intro/) or [SP1000G](https://www.ikalogic.com/logic-analyzers-generators/sp1000g/intro/) series.
+The SPI settings are fixed to what SPI flash memories use: SPI mode 0, MSB first, 8-bit words, CS active low. Standard and Dual IO transactions are always decoded.
 
-## Unsupported commands
-In case an unknown or an unsupported command is detected, the text "Unknown command" will be displayed on the waveform as shown in the image below:
+## Decoded instructions
 
-![Unsupported SPI instruction](https://snag.gy/Sgpr2T.jpg)
+For each transaction, the decoder shows:
 
-If you believe this command should be supported, please provide Ikalogic support team (support@ikalogic.com) with the relevant information about this command so that we can add support for it.
+* the instruction name and opcode on the MOSI channel, e.g. `Fast read dual ouput (0x3b)`, or a short form like `FR2O (0x3b)` when there is not enough room;
+* the parameters (address, dummy bytes…) and the data bytes, on the channel(s) carrying them: MOSI or MISO in standard SPI, the CLOCK channel in Dual IO and the CS channel in Quad IO (like the [SPI decoder](https://github.com/ikalogic/ScanaStudio-scripts-v3/wiki/SPI-script-documentation)).
+
+![Quad Input Page Program: instruction, address and data](images/spi-flash/03-roi-quad-page-program.png)
+
+For NOR flash, the supported instructions include the usual identification (JEDEC ID, manufacturer/device ID, unique ID, SFDP), read (Read, Fast Read, Dual/Quad output and Dual/Quad I/O fast reads), program and erase (Page Program, Quad Input Page Program, 4K/32K/64K block erase, chip erase), status register, security register, block lock, suspend/resume, power-down and reset instructions.
+
+For Micron MT29F SPI NAND flash, the supported instructions are Reset, Write Enable/Disable, Read ID, Page Read, Read Cache (x1, x2, x4, dual I/O and quad I/O), Program Load and Program Load Random (x1, x2, x4), Program Execute, Block Erase, Get/Set Features and Protect.
+
+## Packet View
+
+Each transaction is a packet in the Packet View, with one line for the instruction, one for each parameter, and one per data byte:
+
+![SPI flash transactions in the Packet View](images/spi-flash/04-packet-view.png)
+
+## Unsupported instructions
+When an unknown or unsupported instruction is detected, the decoder shows `Unknown Command` with its opcode:
+
+![Unknown instruction](images/spi-flash/05-roi-unknown-command.png)
+
+This also happens when the wrong flash type is selected. If you believe an instruction should be supported, please send the Ikalogic support team (support@ikalogic.com) the relevant information about it (flash memory part number and datasheet), so that we can add it.
 
 # Licence
 This document is distributed under the terms of the GNU General Public License GPLv3.
